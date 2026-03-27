@@ -1,0 +1,27 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Cache for processed/downloaded papers to avoid re-downloading
+model ProcessedPaper {
+  id          String   @id @default(cuid())
+  arxivId     String   @unique // arXiv paper entry ID
+  title       String
+  downloadedAt DateTime @default(now())
+}
+
+// Store paper download history
+model DownloadHistory {
+  id          String   @id @default(cuid())
+  category    String   // LLM, CV, VLA
+  paperCount  Int
+  downloadedAt DateTime @default(now())
+}
